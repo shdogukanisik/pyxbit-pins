@@ -1,9 +1,9 @@
-"""Pyxbit Instagram yayinlayici (resmi API, Instagram girisi).
+"""Pyxbit Instagram yayinlayici (resmi API, Unified Login sistem kullanicisi).
 
   python instagram/publish.py                 zamani gelen kayitlari yayinlar
   python instagram/publish.py --check         baglantiyi dener, hicbir sey paylasmaz
 
-Gizli deger: IG_TOKEN (60 gunde bir yenilenmeli)
+Gizli deger: IG_TOKEN (sistem kullanicisi anahtari)
 """
 import argparse, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "instagram" / "queue.json"
 STATE = ROOT / "instagram" / "state.json"
-API = "https://graph.instagram.com/" + os.environ.get("GRAPH_VERSION", "v26.0")
+API = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v26.0")
 MAX_LATE = timedelta(hours=12)
 
 
@@ -33,7 +33,8 @@ def api(method, path, **params):
 
 
 def user_id():
-    return api("GET", "me", fields="user_id,username")["user_id"]
+    # @pyxbit hesap kimligi (gizli bilgi degil)
+    return os.environ.get("IG_USER_ID", "17841410491195835")
 
 
 def git(*args):
@@ -141,7 +142,7 @@ if __name__ == "__main__":
     p.add_argument("--check", action="store_true")
     a = p.parse_args()
     if a.check:
-        print(api("GET", "me", fields="user_id,username,account_type"))
+        print(api("GET", user_id(), fields="username"))
         print(api("GET", f"{user_id()}/content_publishing_limit", fields="quota_usage,config"))
     else:
         run()
