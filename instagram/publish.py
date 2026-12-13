@@ -134,6 +134,12 @@ def run():
             failed = True
             continue
         state[key] = {"status": "published", "media_id": media, "at": now.isoformat()}
+        # Ilk yorum (@pyxbit olarak). Story'lere yorum yapilamaz. Hata paylasimi bozmaz.
+        if item.get("first_comment") and item["type"] != "story":
+            try:
+                state[key]["comment_id"] = api("POST", f"{media}/comments", message=item["first_comment"])["id"]
+            except Exception as e:
+                state[key]["comment_error"] = str(e)
         # Yayinlanan dosyayi sil (baska bekleyen kayit kullanmiyorsa).
         still_needed = {f for q in queue if state.get(q["id"], {}).get("status") != "published"
                         for f in q["files"] + ([q["cover"]] if q.get("cover") else [])}
@@ -152,5 +158,9 @@ if __name__ == "__main__":
     if a.check:
         print(api("GET", user_id(), fields="username"))
         print(api("GET", f"{user_id()}/content_publishing_limit", fields="quota_usage,config"))
+        try:
+            print("izinler:", [p["permission"] for p in api("GET", "me/permissions")["data"] if p.get("status") == "granted"])
+        except Exception as e:
+            print("izinler okunamadi:", e)
     else:
         run()
