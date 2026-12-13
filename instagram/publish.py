@@ -111,7 +111,13 @@ def run():
             continue
         try:
             user = user or user_id()
-            container = make_container(user, item)
+            try:
+                container = make_container(user, item)
+            except Exception:
+                if not item.get("cover"):
+                    raise
+                # Kapak kabul edilmezse kapaksiz (videonun ilk karesi) yeniden dene.
+                container = make_container(user, {k: v for k, v in item.items() if k != "cover"})
         except Exception as e:
             state[key] = {"status": "failed", "error": str(e)}
             save(state, f"instagram: {key} hazirlanamadi")
