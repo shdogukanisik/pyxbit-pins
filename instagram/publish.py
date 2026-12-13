@@ -71,7 +71,8 @@ def make_container(user, item):
     kind, files, caption = item["type"], item["files"], item.get("caption", "")
     if kind == "reel":
         params = dict(media_type="REELS", video_url=media_url(files[0]), caption=caption,
-                      thumb_offset=item.get("cover_ms"))
+                      thumb_offset=item.get("cover_ms"), share_to_feed="true",
+                      cover_url=media_url(item["cover"]) if item.get("cover") else None)
     elif kind == "story":
         key = "video_url" if files[0].lower().endswith((".mp4", ".mov")) else "image_url"
         params = {"media_type": "STORIES", key: media_url(files[0])}
@@ -128,8 +129,9 @@ def run():
             continue
         state[key] = {"status": "published", "media_id": media, "at": now.isoformat()}
         # Yayinlanan dosyayi sil (baska bekleyen kayit kullanmiyorsa).
-        still_needed = {f for q in queue if state.get(q["id"], {}).get("status") != "published" for f in q["files"]}
-        for f in item["files"]:
+        still_needed = {f for q in queue if state.get(q["id"], {}).get("status") != "published"
+                        for f in q["files"] + ([q["cover"]] if q.get("cover") else [])}
+        for f in item["files"] + ([item["cover"]] if item.get("cover") else []):
             path = (ROOT / f).resolve()
             if f not in still_needed and path.is_relative_to(ROOT / "instagram" / "media"):
                 path.unlink(missing_ok=True)
