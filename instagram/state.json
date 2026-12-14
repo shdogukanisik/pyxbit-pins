@@ -10,6 +10,9 @@
     "at": "2026-12-14T15:16:47.487146+00:00"
   },
   "w51-d1-reel-a": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "18102119915119539",
+    "at": "2026-12-14T15:16:47.487146+00:00",
+    "comment_error": "POST 18102119915119539/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9lmrgl7w1KMvrYhB9sTYic\"}}"
   }
 }
