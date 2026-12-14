@@ -1,22 +1,27 @@
 name: instagram
+# GitHub'in zamanlayicisi guvenilmez (gunde 1 kez calistigi oldu). Bu yuzden:
+# her calisma ~5.5 saat boyunca 5 dakikada bir paylasim kontrolu yapar, sonunda
+# kendini yeniden baslatir. Zamanlayici sadece zincir koparsa yeniden baslatmak icin.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 */2 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = baglanti testi, publish = paylas"
+        description: "check = baglanti testi, publish = tek sefer paylas, loop = surekli"
         type: choice
-        options: [check, publish]
-        default: check
+        options: [loop, publish, check]
+        default: loop
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: instagram
   cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -24,10 +29,21 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'loop' }}
         run: |
           if [ "$MODE" = "check" ]; then
             python instagram/publish.py --check
-          else
+          elif [ "$MODE" = "publish" ]; then
             python instagram/publish.py
+          else
+            end=$(( $(date +%s) + 330*60 ))
+            while [ $(date +%s) -lt $end ]; do
+              git pull -q --rebase || true
+              python instagram/publish.py || echo "bu turda hata var (state.json'a bak)"
+              sleep 300
+            done
           fi
+      - if: ${{ always() && (inputs.mode || 'loop') == 'loop' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram.yml --ref main -f mode=loop -R ${{ github.repository }}
