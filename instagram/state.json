@@ -37,6 +37,9 @@
     "at": "2026-12-14T23:00:23.220000+00:00"
   },
   "w51-d1-reel-b": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "18121439287815844",
+    "at": "2026-12-15T00:30:47.184729+00:00",
+    "comment_error": "POST 18121439287815844/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArwQufKPlgFjhTcINlVTDVL\"}}"
   }
 }
