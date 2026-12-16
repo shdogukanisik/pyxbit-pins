@@ -100,5 +100,8 @@
     "media_id": "18170265574490962",
     "at": "2026-12-16T14:01:10.798739+00:00",
     "comment_error": "POST 18170265574490962/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQ0E9rvQN7wREXYGfXQNUCj\"}}"
+  },
+  "w51-d3-story2": {
+    "status": "publishing"
   }
 }
