@@ -182,6 +182,9 @@
     "at": "2026-12-18T12:31:01.479628+00:00"
   },
   "w51-d5-reel-a": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "17985746202138369",
+    "at": "2026-12-18T14:02:56.700892+00:00",
+    "comment_error": "POST 17985746202138369/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFMeqii19IiqEFJh-ZfG4zr\"}}"
   }
 }
