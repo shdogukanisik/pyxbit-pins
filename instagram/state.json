@@ -188,6 +188,8 @@
     "comment_error": "POST 17985746202138369/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFMeqii19IiqEFJh-ZfG4zr\"}}"
   },
   "w51-d5-story2": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "18128533793060618",
+    "at": "2026-12-18T16:33:50.856010+00:00"
   }
 }
