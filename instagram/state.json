@@ -208,6 +208,9 @@
     "error": "POST 17841410491195835/media: 400 {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"Medya şu URI'den alınamadı: https://raw.githubusercontent.com/shdogukanisik/pyxbit-pins/4099b4adce2f313044b8354da5a8f7cb6cf9ecce/instagram/media/w51/d5_story4.jpg.Daha fazla bilgi için lütfen geliştirme belgelerimizdeki kısıtlamalar kısmını kontrol edin: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media#creating\",\"error_user_title\":\"Medya indirme işlemi başarısız oldu. Medya "
   },
   "w51-d5-reel-b": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "18086442692723794",
+    "at": "2026-12-19T00:32:10.001733+00:00",
+    "comment_error": "POST 18086442692723794/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AL8FWPGobCx9qdu-bzlUx-s\"}}"
   }
 }
