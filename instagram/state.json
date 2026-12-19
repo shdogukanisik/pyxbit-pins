@@ -235,6 +235,9 @@
     "at": "2026-12-19T16:31:35.957024+00:00"
   },
   "w51-d6-carousel": {
-    "status": "publishing"
+    "status": "published",
+    "media_id": "18082560032448594",
+    "at": "2026-12-19T18:02:17.513802+00:00",
+    "comment_error": "POST 18082560032448594/comments: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkfqjOi6xWZNyYIHtGQN8iS\"}}"
   }
 }
