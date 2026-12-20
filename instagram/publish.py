@@ -99,7 +99,7 @@ def run():
     now, failed = datetime.now(timezone.utc), False
     for item in queue:
         key = item["id"]
-        if key in state:
+        if key in state and state[key].get("status") != "retry":
             continue
         due = datetime.fromisoformat(item["publish_at"])
         if due > now:
@@ -119,8 +119,10 @@ def run():
                 # Kapak kabul edilmezse kapaksiz (videonun ilk karesi) yeniden dene.
                 container = make_container(user, {k: v for k, v in item.items() if k != "cover"})
         except Exception as e:
-            state[key] = {"status": "failed", "error": str(e)}
-            save(state, f"instagram: {key} hazirlanamadi")
+            # Gecici hatalar (medya indirilemedi vb.) sonraki turda 3 kez daha denenir.
+            tries = state.get(key, {}).get("tries", 0) + 1
+            state[key] = {"status": "retry" if tries < 4 else "failed", "tries": tries, "error": str(e)}
+            save(state, f"instagram: {key} hazirlanamadi ({tries}. deneme)")
             failed = True
             continue
         # Once kaydi isaretle: yayin yarida kalirsa ayni sey iki kez paylasilmasin.
