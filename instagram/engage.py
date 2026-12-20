@@ -1,6 +1,6 @@
 """Pyxbit etkilesim botu (resmi Instagram API, sadece bize gelenlere cevap verir).
 
-1) Yorumdan DM: reels'e "WORLD" (ya da LINK / SHOP) yazan kisiye, o reels'teki tasarimin KENDI Etsy urun linki
+1) Yorumdan DM: reels.e "LINK" (ya da WORLD / SHOP) yazan kisiye, o reels'teki tasarimin KENDI Etsy urun linki
    ozel mesajla gider (kisi basina bir kez, yorumdan sonraki 7 gun icinde) + yoruma kisa bir herkese acik cevap.
 2) Gelen DM'ler: anahtar kelimeye gore (fiyat, link, kargo, olcu) kisa, samimi sablon cevap. Eslesmeyen mesaj Dogukan'a kalir.
 Baskalarina ilk mesaj atmaz, baskalarinin gonderilerine yorum yapmaz.
