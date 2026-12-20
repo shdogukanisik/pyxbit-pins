@@ -37,9 +37,12 @@ jobs:
             python instagram/publish.py
           else
             end=$(( $(date +%s) + 330*60 ))
+            i=0
             while [ $(date +%s) -lt $end ]; do
               git pull -q --rebase || true
               python instagram/publish.py || echo "bu turda hata var (state.json'a bak)"
+              if [ $((i % 2)) -eq 0 ]; then python instagram/engage.py || echo "etkilesim turunda hata"; fi
+              i=$((i+1))
               sleep 300
             done
           fi
