@@ -82,7 +82,10 @@ def comments_pass(E, me):
             if DRY:
                 print("DM ->", c.get("username"), "|", text.splitlines()[0]); continue
             try:
-                api("POST", f"{me}/messages", recipient=json.dumps({"comment_id": cid}), message=json.dumps({"text": text}))
+                try:
+                    api("POST", f"{me}/messages", recipient=json.dumps({"comment_id": cid}), message=json.dumps({"text": text}))
+                except Exception:                                            # yedek: bagli Facebook Sayfasi uzerinden
+                    api("POST", f"{PAGE_ID}/messages", _token=page_token(), recipient=json.dumps({"comment_id": cid}), message=json.dumps({"text": text}))
                 E["comments"][cid] = "dm"; E["commenters"].append(f"{who}:{key}"); n += 1
                 try: api("POST", f"{cid}/replies", message=random.choice(PUBLIC))
                 except Exception as e: print("herkese acik cevap olmadi:", str(e)[:150])
