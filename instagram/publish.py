@@ -16,7 +16,7 @@ API = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v26.0")
 MAX_LATE = timedelta(hours=12)
 
 
-def api(method, path, **params):
+def api(method, path, _token=None, **params):
     query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
     url, data = f"{API}/{path}", None
     if method == "GET":
@@ -24,7 +24,7 @@ def api(method, path, **params):
     else:
         data = query.encode()
     req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Authorization": "Bearer " + os.environ["IG_TOKEN"]})
+                                 headers={"Authorization": "Bearer " + (_token or os.environ["IG_TOKEN"])})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)

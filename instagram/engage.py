@@ -90,9 +90,15 @@ def comments_pass(E, me):
                 E["comments"][cid] = "hata: " + str(e)[:200]
     return n
 
+PAGE_ID = "1530401393488517"   # Pyxbit Facebook Sayfasi (@pyxbit'e bagli; DM'ler sayfa uzerinden)
+
+def page_token():
+    return api("GET", PAGE_ID, fields="access_token")["access_token"]
+
 def dm_pass(E, me):
     try:
-        convs = api("GET", f"{me}/conversations", platform="instagram",
+        pt = page_token()
+        convs = api("GET", f"{PAGE_ID}/conversations", _token=pt, platform="instagram",
                     fields="id,updated_time,messages.limit(3){id,message,from,created_time}").get("data", [])
     except Exception as e:
         print("DM'ler okunamadi:", str(e)[:250]); return 0
@@ -110,7 +116,7 @@ def dm_pass(E, me):
             E["dms"][last["id"]] = "dogukan"; continue                               # elle cevaplanacak
         if DRY: print("DM cevap ->", frm.get("username"), "|", reply[:60]); continue
         try:
-            api("POST", f"{me}/messages", recipient=json.dumps({"id": frm["id"]}), message=json.dumps({"text": reply}))
+            api("POST", f"{PAGE_ID}/messages", _token=pt, recipient=json.dumps({"id": frm["id"]}), message=json.dumps({"text": reply}))
             E["dms"][last["id"]] = "cevap"; n += 1
         except Exception as e:
             E["dms"][last["id"]] = "hata: " + str(e)[:200]
